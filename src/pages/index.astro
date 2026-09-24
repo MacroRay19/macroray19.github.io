@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = (d: Date) => `${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+<BaseLayout>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1 class="reveal reveal-one">Hi, I'm Macro Ray.</h1>
+        <p class="hero-intro reveal reveal-two">I shape what I can, and wander toward what I have yet to become.</p>
+      </div>
+      <p class="hero-quote reveal reveal-three">⌈岁月长河里，人人都是孤岛，各自有岸。⌋</p>
+    </section>
+    <section class="index" id="index">
+      <h2>INDEX / 2026</h2>
+      <div>
+        <p>记录软件、生活与仍在探索的方向。这里的每一篇内容，都从一次具体的观察开始。</p>
+        {posts.map((post) => (
+          <a class="entry" href={`/writing/${post.id}`}>
+            <span>{post.data.title}</span>
+            <small>{post.data.type.toUpperCase()} · {fmt(post.data.pubDate)}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+    <footer class="footer" id="more">MACRO RAY / PERSONAL ARCHIVE / EST. 2026</footer>
+  </main>
+</BaseLayout>

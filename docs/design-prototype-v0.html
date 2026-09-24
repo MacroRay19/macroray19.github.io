@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Macro Ray</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+:root{color-scheme:dark;--ink:#e9e8e4;--muted:#999b98;--bg:#151616;--line:#323534;--accent:#b7d2c2;--panel:#202221}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0d0e0e;color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif}a{color:inherit;text-decoration:none}
+.switch{position:fixed;z-index:5;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:4px;border:1px solid #424543;background:#171918;border-radius:999px;font:12px 'DM Mono';letter-spacing:.04em}.switch button{border:0;background:transparent;color:#858a86;padding:7px 12px;border-radius:999px;cursor:pointer}.switch button.active{background:#343a37;color:#eaf1ec}
+.study{display:none;min-height:100vh;background:var(--bg)}.study.active{display:block}.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:10vw}.hero-inner{max-width:900px}.eyebrow{font:12px 'DM Mono';color:var(--accent);letter-spacing:.18em;text-transform:uppercase;margin-bottom:28px}.hero h1{font:clamp(54px,8vw,126px);font-weight:400;letter-spacing:-.055em;line-height:.98;margin:0 0 38px}.hero p{max-width:510px;margin:0;color:#b2b4af;font:clamp(20px,2.1vw,30px)/1.5 Newsreader,serif}.scroll-cue{position:absolute;bottom:34px;left:10vw;color:#717672;font:11px 'DM Mono';letter-spacing:.12em}.scroll-cue:after{content:'';display:inline-block;width:38px;border-top:1px solid #6d746f;margin:0 0 3px 12px}.quiet-body{max-width:1100px;margin:auto;padding:14vh 10vw 18vh;display:grid;grid-template-columns:1fr 1.5fr;gap:14vw;border-top:1px solid var(--line)}.quiet-body h2{font:400 42px Newsreader;margin:0}.quiet-body p{font:18px/1.85 Newsreader;color:#c4c5c0;margin:0 0 34px}.entry{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;color:#c9cbc6}.entry small{font:11px 'DM Mono';color:#7e847f}.cat{color:var(--accent);font:11px 'DM Mono';letter-spacing:.12em}.quiet-footer{padding:30px 10vw;color:#737874;font:11px 'DM Mono';border-top:1px solid var(--line)}
+.precision{font-family:'DM Mono',monospace}.precision .hero{padding:12vw 12vw 9vw;min-height:92vh;background:linear-gradient(120deg,#151817,#111313)}.precision .hero-inner{width:100%;display:grid;grid-template-columns:120px minmax(0,680px) 1fr;gap:5vw;align-items:end}.precision .eyebrow{writing-mode:vertical-rl;margin:0;align-self:start;color:#8da997}.precision h1{font:500 clamp(50px,7vw,110px)/.9 'Plus Jakarta Sans';letter-spacing:-.08em;margin-bottom:34px}.precision .hero p{font:15px/1.7 'DM Mono';max-width:430px;color:#a2aaa5}.precision .scroll-cue{left:auto;right:12vw}.precision .quiet-body{max-width:none;padding:100px 12vw 150px;grid-template-columns:180px minmax(0,650px) 1fr;gap:5vw}.precision .quiet-body h2{font:500 12px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:#9bb7a4}.precision .quiet-body p{font:16px/1.9 'Plus Jakarta Sans';color:#b8bfba}.precision .entry{font:13px 'DM Mono';padding:22px 0}.precision .entry span:first-child:before{content:'↳ ';color:#86a891}.precision .cat{color:#8da997}.precision .quiet-footer{padding:30px 12vw}
+@media(max-width:700px){.hero,.precision .hero{padding:28vw 8vw 16vw;min-height:100svh}.hero h1{font-size:19vw}.hero p{font-size:22px}.quiet-body,.precision .quiet-body{display:block;padding:80px 8vw}.quiet-body h2,.precision .quiet-body h2{margin-bottom:38px}.precision .hero-inner{display:block}.precision .eyebrow{writing-mode:initial;margin-bottom:30px}.precision h1{font-size:18vw}.scroll-cue{left:8vw}.precision .scroll-cue{right:8vw;left:auto}}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:72px;letter-spacing:0;line-height:1.15}.hero .hero-intro{max-width:620px;font:20px/1.8 'Plus Jakarta Sans',sans-serif;letter-spacing:0;color:#b2b4af}.hero .hero-quote{position:absolute;bottom:44px;left:10%;right:10%;max-width:none;text-align:center;font:14px/2 'Songti SC','SimSun',serif;letter-spacing:0;color:#969d98}.precision h1{font-size:64px;letter-spacing:0;line-height:1.2}.precision .hero .hero-intro{font:17px/1.9 'DM Mono',monospace}.hero-inner{padding-bottom:90px}.hero .scroll-cue{display:none}@media(max-width:700px){.hero h1,.precision h1{font-size:44px}.hero .hero-intro,.precision .hero .hero-intro{font-size:16px}.hero .hero-quote{font-size:12px;left:8%;right:8%;bottom:32px}}@media(max-width:360px){.hero h1,.precision h1{font-size:36px}}
+/* Broad letter-shaped shadows illuminate the background without a visible halo edge. */
+.hero h1,.precision h1{font-family:'JetBrains Mono',Consolas,monospace;font-size:56px;font-weight:400;line-height:1.5;color:var(--ink);text-shadow:none}
+.hero h1 .greeting{color:var(--ink);font-size:inherit;display:inline;text-shadow:0 0 32px #e9e8e41a}
+.hero h1 .name{display:inline-block;max-width:100%;color:var(--ink);text-shadow:0 0 12px #e9e8e44d,0 0 40px #e9e8e447,0 0 80px #b7d2c25c,0 0 140px #b7d2c247}
+.hero .hero-intro,.precision .hero .hero-intro{font-family:'JetBrains Mono',Consolas,monospace;font-size:17px;line-height:1.9;color:var(--accent);text-shadow:0 0 16px #b7d2c216;max-width:660px;text-wrap:pretty}
+.hero .eyebrow{color:var(--accent);letter-spacing:0}.precision .hero{background:var(--bg)}
+.precision .hero-inner>div{min-width:0}
+@media(max-width:1000px){.precision .hero-inner{grid-template-columns:36px minmax(0,1fr);gap:28px}}
+@media(max-width:700px){.hero h1,.precision h1{font-size:40px}.hero .hero-intro,.precision .hero .hero-intro{font-size:14px}.hero-inner{padding-bottom:100px}}
+@media(max-width:380px){.hero h1,.precision h1{font-size:32px}}
+@media(forced-colors:active){.hero h1 .name{background:none;-webkit-text-fill-color:CanvasText;filter:none}}
+.hero h1,.precision h1{white-space:nowrap;font-size:48px}
+@media(max-width:1100px){.hero h1,.precision h1{font-size:36px}}
+@media(max-width:800px){.hero h1,.precision h1{font-size:30px}}
+@media(max-width:600px){.hero h1,.precision h1{font-size:24px}}
+@media(max-width:440px){.hero h1,.precision h1{font-size:20px}}
+@media(max-width:360px){.hero h1,.precision h1{font-size:18px}}
+.hero .hero-intro,.precision .hero .hero-intro{font-size:14px;line-height:2}
+.hero{isolation:isolate;overflow:hidden}
+body{background:var(--bg);isolation:isolate}
+.study{position:relative;z-index:1;background:transparent}
+.starfield{position:fixed;inset:-60px;z-index:0;overflow:hidden;pointer-events:none}
+.hero-inner{position:relative;z-index:1}.hero .hero-quote{z-index:1}
+.starfield i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#e2eee8;opacity:var(--alpha);animation:stellar-drift var(--duration) ease-in-out infinite;animation-delay:var(--delay);animation-play-state:paused}
+.starfield i:nth-child(3n){box-shadow:0 0 4px #d3e5da66}
+.starfield.running i{animation-play-state:running}
+@keyframes stellar-drift{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(var(--dx1),var(--dy1),0)}50%{transform:translate3d(var(--dx2),var(--dy2),0)}75%{transform:translate3d(var(--dx3),var(--dy3),0)}}
+@media(max-width:700px){.hero .hero-intro,.precision .hero .hero-intro{font-size:12px}.starfield i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.starfield i{animation:none}}
+.precision .quiet-body{grid-template-columns:180px minmax(0,650px);min-height:80vh;align-content:start;letter-spacing:0}
+.precision .quiet-body h2{letter-spacing:0}
+.precision .entry{gap:24px;align-items:baseline}
+.precision .entry small{flex-shrink:0}
+@media(max-width:900px){.precision .quiet-body{grid-template-columns:120px minmax(0,1fr);padding-left:8%;padding-right:8%;gap:32px}}
+@media(max-width:700px){.precision .quiet-body{display:block;min-height:auto}.precision .entry{flex-direction:column;gap:10px}.precision .quiet-footer{line-height:1.8}}
+</style></head>
+<body>
+<main id="quiet" class="study active">
+  <section class="hero">
+    <div class="hero-inner">
+      <h1><span class="greeting">Hi, I'm </span><span class="name">Macro Ray.</span></h1>
+      <p class="hero-intro">I shape what I can, and wander toward what I have yet to become.</p>
+    </div>
+    <p class="hero-quote" lang="zh-CN">岁月长河里，人人都是孤岛，各自有岸。</p>
+  </section>
+  <div class="precision">
+    <section id="index" class="quiet-body" aria-labelledby="index-title">
+      <h2 id="index-title">INDEX / 2026</h2>
+      <div>
+        <p>记录软件、生活与仍在探索的方向。这里的每一篇内容，都从一次具体的观察开始。</p>
+        <div class="entry"><span>软件系统里的秩序感</span><small>ARTICLE · 09.08</small></div>
+        <div class="entry"><span>把复杂的事情整理好</span><small>THOUGHT · 08.31</small></div>
+        <div class="entry"><span>Java，黑金色的日常</span><small>NOTE · 08.22</small></div>
+      </div>
+    </section>
+    <footer class="quiet-footer">MACRO RAY / PERSONAL ARCHIVE / EST. 2026</footer>
+  </div>
+</main>
+<script>
+{
+  const field = document.createElement('div');
+  field.className = 'starfield';
+  field.setAttribute('aria-hidden', 'true');
+  // Independent paths and phases avoid a synchronized drift or a loop jump.
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('i');
+    const depth = (i % 3 + 1) / 3;
+    star.style.setProperty('--x', `${(i * 61.8034) % 100}%`);
+    star.style.setProperty('--y', `${(i * 37.719 + 13) % 100}%`);
+    star.style.setProperty('--size', `${1 + depth * 1.2}px`);
+    star.style.setProperty('--alpha', `${0.3 + depth * 0.4}`);
+    const duration = 65 + Math.random() * 90;
+    star.style.setProperty('--duration', `${duration}s`);
+    star.style.setProperty('--delay', `${-Math.random() * duration}s`);
+    for (let point = 1; point <= 3; point++) {
+      star.style.setProperty(`--dx${point}`, `${(Math.random() - 0.5) * 100 * depth}px`);
+      star.style.setProperty(`--dy${point}`, `${(Math.random() - 0.5) * 100 * depth}px`);
+    }
+    field.append(star);
+  }
+  document.body.prepend(field);
+  const updateMotion = () => field.classList.toggle('running', !document.hidden);
+  updateMotion();
+  document.addEventListener('visibilitychange', updateMotion);
+}
+</script>
+</body></html>

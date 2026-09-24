@@ -1,0 +1,11 @@
+# Normalize all text files to LF so Windows checkouts match CI and deploy.
+* text=auto eol=lf
+
+# Windows-specific scripts keep CRLF if any appear later.
+# *.bat text eol=crlf
+
+# Generated / vendored assets are never diffed or normalized.
+package-lock.json linguist-generated=true
+*.png binary
+*.ico binary
+*.woff2 binary

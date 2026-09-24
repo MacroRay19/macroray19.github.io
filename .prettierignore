@@ -1,0 +1,7 @@
+dist/
+node_modules/
+.astro/
+.qa-screens/
+package-lock.json
+docs/design-prototype-v0.html
+public/
