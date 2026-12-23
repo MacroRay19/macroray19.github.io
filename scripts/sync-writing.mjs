@@ -44,7 +44,7 @@ function parseProps(fm) {
   for (const key of ['publish', 'slug', 'title', 'description', 'series', 'type', 'created', 'updated']) {
     props[key] = line(key);
   }
-  props.publish = /^publish:\s*true\s*$/m.test(fm);
+  props.publish = /^publish:\s*['"]?true['"]?\s*$/mi.test(fm);
   const inline = fm.match(/^tags:\s*\[(.+)\]$/m);
   if (inline) {
     props.tags = inline[1].split(',').map((s) => s.trim()).filter(Boolean);
@@ -69,7 +69,7 @@ function firstParagraph(body) {
   for (const line of body.split('\n')) {
     const t = line.replace(/^>\s?/, '').trim();
     if (!t || t.startsWith('#') || t.startsWith('---')) continue;
-    const plain = t.replace(/[*_`[\]]/g, '');
+    const plain = t.replace(/[*_`[\]]/g, '').replace(/^一句话[：:]\s*/, '');
     return plain.length > 60 ? `${plain.slice(0, 60).trimEnd()}…` : plain;
   }
   return '';
@@ -192,7 +192,7 @@ for (const f of readdirSync(OUT).filter((f) => f.endsWith('.md'))) {
     continue;
   }
   const { fm } = parseFrontmatter(readFileSync(abs, 'utf8'));
-  if (!/^publish:\s*true\s*$/m.test(fm)) {
+  if (!/^publish:\s*['"]?true['"]?\s*$/mi.test(fm)) {
     unlinkSync(new URL(f, OUT));
     console.log(`[retracted] ${f}: publish flag off`);
     retracted++;
