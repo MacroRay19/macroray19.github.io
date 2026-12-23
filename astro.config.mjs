@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { unified } from '@astrojs/markdown-remark';
 import remarkWikilinks from './src/plugins/remark-wikilinks.mjs';
@@ -8,7 +9,7 @@ import remarkWikilinks from './src/plugins/remark-wikilinks.mjs';
 // is what actually compiles the @import 'tailwindcss' entry.
 // Astro 7: remark plugins go on the markdown processor, not markdown.remarkPlugins.
 export default defineConfig({
-  integrations: [mdx()],
+  integrations: [mdx(), sitemap()],
   devToolbar: { enabled: false },
   markdown: {
     processor: unified({ remarkPlugins: [remarkWikilinks] }),

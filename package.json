@@ -16,6 +16,8 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
     "@astrojs/mdx": "latest",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "latest",
     "astro": "latest",
     "pagefind": "latest",
