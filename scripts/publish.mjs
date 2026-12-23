@@ -21,5 +21,5 @@ execSync(`git commit -m "content: obsidian sync ${new Date().toISOString().slice
 });
 execSync('git push github main', { stdio: 'inherit' });
 
-console.log('已推送。部署进度: https://github.com/Huayudong/Huayudong.github.io/actions');
-console.log('线上地址: https://huayudong.github.io/');
+console.log('已推送。部署进度: https://github.com/MacroRay19/macroray19.github.io/actions');
+console.log('线上地址: https://macroray19.github.io/');

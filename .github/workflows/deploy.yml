@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Push to main deploys the site; repo Settings > Pages > Source must be
-# "GitHub Actions". Site URL follows astro.config.mjs (huayudong.github.io).
+# "GitHub Actions". Site URL follows astro.config.mjs (macroray19.github.io).
 on:
   push:
     branches: [main]
