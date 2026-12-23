@@ -1,14 +1,15 @@
 ---
 title: "Prompt Engineering 提示词工程"
-description: "写提示词的本质不是命令模型，而是塑造它的概率空间——演进链的起点。"
+description: "Prompt Engineering 是「让模型听懂你想干啥」的技术活——本质不是命令模型，而是塑造它的概率空间。它是…"
 pubDate: 2026-07-24
-series: Agent 工程化
+series: "Agent 工程化"
 type: article
 tags: [AI, Agent, 提示词工程]
+source: 01. Prompt Engineering 提示词工程.md
 ---
 
 > **一句话**：Prompt Engineering 是「让模型听懂你想干啥」的技术活——本质不是命令模型，而是**塑造它的概率空间**。它是 AI 工程演进链的起点，也是后面 Context / Harness / Loop / Graph 的最小基石。
-> 演进链全景见 [[01. AI 工程演进链：从 Prompt 到 Graph]]，上下文工程见 [[04. Context Engineering 上下文工程]]。
+> 演进链全景见 [[00. AI 工程演进链：从 Prompt 到 Graph]]，上下文工程见 [[02. Context Engineering 上下文工程]]。
 > （本笔记讲「道」——提示词的设计原理；具体场景的提示词「术」模板见 [[00. 提示词 prompt]]。）
 
 ---
@@ -85,7 +86,7 @@ ChatGPT、Claude、Cursor 这些产品，剥到底其实就一个东西：**一�
 
 **一句话总结天花板**：提示词工程解决的是「**表达**」的问题，不是「**信息**」的问题。
 
-于是下一阶段接棒——[[04. Context Engineering 上下文工程]]。
+于是下一阶段接棒——[[02. Context Engineering 上下文工程]]。
 
 ---
 

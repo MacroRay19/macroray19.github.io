@@ -1,14 +1,15 @@
 ---
 title: "Context Engineering 上下文工程"
-description: "模型未必知道，所以系统必须在合适的时机把正确的信息送进去：召回、压缩、组装。"
+description: "Context Engineering 解决「怎么让模型知道该用什么信息」——核心思想一句话：模型未必知道，所以系统必须…"
 pubDate: 2026-07-24
-series: Agent 工程化
+series: "Agent 工程化"
 type: article
 tags: [AI, Agent, 上下文工程, RAG]
+source: 02. Context Engineering 上下文工程.md
 ---
 
 > **一句话**：Context Engineering 解决「怎么让模型**知道**该用什么信息」——核心思想一句话：**模型未必知道，所以系统必须在合适的时机，把正确的信息送进去**。它是 Prompt Engineering 撞到「巧妇难为无米之炊」天花板后的接棒者。
-> 演进链全景见 [[01. AI 工程演进链：从 Prompt 到 Graph]]，前置概念见 [[03. Prompt Engineering 提示词工程]]，运行系统层见 [[06. Harness Engineering 驾驭工程]]。
+> 演进链全景见 [[00. AI 工程演进链：从 Prompt 到 Graph]]，前置概念见 [[01. Prompt Engineering 提示词工程]]，运行系统层见 [[03. Harness Engineering 驾驭工程]]。
 
 ---
 
@@ -140,7 +141,7 @@ Context Engineering 在 Prompt 基础上又往前走了一大步：从「把任�
 > Prompt 优化的是「意图的表达」，Context 优化的是「信息的供给」，**但这两个都还停留在「输入侧」**。
 > 而当模型真正开始「连续行动」时，会出现一个全新问题：**谁来监督它？谁来约束它？谁来在它跑偏时把它拉回来？**
 
-这正是 [[06. Harness Engineering 驾驭工程]] 要解决的。
+这正是 [[03. Harness Engineering 驾驭工程]] 要解决的。
 
 ---
 

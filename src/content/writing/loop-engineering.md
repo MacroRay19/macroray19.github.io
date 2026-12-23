@@ -1,15 +1,16 @@
 ---
 title: "Loop Engineering 循环工程"
-description: "让「下一次回车」不再由人按：Loop 的定义、四类型、五大件，以及三盆冷水。"
+description: "Loop Engineering 解决「怎么让『下一次回车』不再由人来按」——设计一个能自己运转的循环，让循环去握着 a…"
 pubDate: 2026-07-16
 updated: 2026-07-24
-series: Agent 工程化
+series: "Agent 工程化"
 type: article
 tags: [AI, Agent, 循环工程]
+source: 04. Loop Engineering 循环工程.md
 ---
 
 > **一句话**：Loop Engineering 解决「怎么让『下一次回车』不再由人来按」——设计一个能自己运转的循环，让循环去握着 agent。它的本质是把「亲自给 agent 写 prompt 的那个你」替换掉，你转而**设计那个代替你做这件事的系统**。
-> 演进链全景见 [[01. AI 工程演进链：从 Prompt 到 Graph]]，前置概念见 [[06. Harness Engineering 驾驭工程]]，节点之间编排见 [[07. Graph Engineering 图工程]]，治理手段见 [[Agent 治理：用 Hook 堵住 LLM 的偷懒、越权与失忆]]。
+> 演进链全景见 [[00. AI 工程演进链：从 Prompt 到 Graph]]，前置概念见 [[03. Harness Engineering 驾驭工程]]，节点之间编排见 [[05. Graph Engineering 图工程]]，治理手段见 [[Agent 治理：用 Hook 堵住 LLM 的偷懒、越权与失忆]]。
 
 ---
 
@@ -23,11 +24,11 @@ Loop Engineering 瞄准的就是这最后一环：**设计一个系统，让「�
 
 ### 引爆过程（同一周三股力量共振）
 
-| 时间（2026.6） | 人                              | 说了什么                                                                 |
-| ----------- | ------------------------------ | -------------------------------------------------------------------- |
-| 6.7         | **Peter Steinberger**（OpenClaw 作者） | 推文（800 多万浏览）：「每月例行提醒：你不该再给 coding agent 打 prompt 了。**你该去设计那个给 agent 打 prompt 的 loop。**」 |
-| 紧接          | **Addy Osmani**（Google Cloud AI 总监） | 长文给概念定名，给出正式定义                                                       |
-| 几天前         | **Boris Cherny**（Claude Code 创始人） | 访谈里说：「我已经不 prompt Claude 了。**是 loop 在运行着 prompt Claude、决定做什么。我的工作是写 loop。**」 |
+| 时间（2026.6） | 人                                   | 说了什么                                                                                    |
+| ---------- | ----------------------------------- | --------------------------------------------------------------------------------------- |
+| 6.7        | **Peter Steinberger**（OpenClaw 作者）  | 推文（800 多万浏览）：「每月例行提醒：你不该再给 coding agent 打 prompt 了。**你该去设计那个给 agent 打 prompt 的 loop。**」 |
+| 紧接         | **Addy Osmani**（Google Cloud AI 总监） | 长文给概念定名，给出正式定义                                                                          |
+| 几天前        | **Boris Cherny**（Claude Code 创始人）   | 访谈里说：「我已经不 prompt Claude 了。**是 loop 在运行着 prompt Claude、决定做什么。我的工作是写 loop。**」            |
 
 一个造工具的、一个定方法论的、一个每天泡在一线的产品创始人，**同一周说了同一件事**——这种共振值得认真看。
 
