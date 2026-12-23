@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Push to main deploys the site; Pages must be set to "GitHub Actions" source.
-# astro.config.mjs pins site to macroray.dev - bind that domain in repo
-# Settings > Pages (or switch site to the github.io URL if going without one).
+# Push to main deploys the site; repo Settings > Pages > Source must be
+# "GitHub Actions". Site URL follows astro.config.mjs (huayudong.github.io).
 on:
   push:
     branches: [main]

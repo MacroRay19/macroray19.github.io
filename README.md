@@ -10,7 +10,7 @@ Astro 个人博客：默认深色、全屏留白首屏、全局缓慢星点与�
 - Tailwind CSS 4 + Typography：文章排版基础
 - Shiki：代码高亮
 - Pagefind / giscus / Umami：搜索、评论、统计（预留集成）
-- 部署目标：Cloudflare Pages
+- 部署：GitHub Pages（`.github/workflows/deploy.yml`，push 到 main 自动发布）
 
 ## 常用命令
 

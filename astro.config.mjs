@@ -16,5 +16,5 @@ export default defineConfig({
     shikiConfig: { theme: 'github-dark-dimmed', wrap: true },
   },
   vite: { plugins: [tailwindcss()] },
-  site: 'https://macroray.dev',
+  site: 'https://huayudong.github.io/',
 });
