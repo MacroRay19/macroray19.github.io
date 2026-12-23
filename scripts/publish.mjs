@@ -9,6 +9,9 @@ process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const sync = spawnSync(process.execPath, ['scripts/sync-writing.mjs'], { stdio: 'inherit' });
 if (sync.status !== 0) process.exit(sync.status ?? 1);
 
+const dash = spawnSync(process.execPath, ['scripts/build-dashboard.mjs'], { stdio: 'inherit' });
+if (dash.status !== 0) process.exit(dash.status ?? 1);
+
 const changed = execSync('git status --porcelain', { encoding: 'utf8' }).trim();
 if (!changed) {
   console.log('没有需要发布的新变化。');
