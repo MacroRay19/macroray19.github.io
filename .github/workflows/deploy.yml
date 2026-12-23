@@ -21,9 +21,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v3
+      # Explicit setup instead of withastro/action: its nodeVersion input is
+      # not honored reliably and defaulted to Node 20, which Astro rejects.
+      - uses: actions/setup-node@v4
         with:
-          nodeVersion: 22
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx astro build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
