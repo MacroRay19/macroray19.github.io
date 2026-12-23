@@ -3,7 +3,7 @@
 // Kept as Markdown because this machine's DLP encrypts .base files, which
 // Obsidian cannot read back.
 
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -88,5 +88,7 @@ ${falseRows ? `## 已标记未发布 / 已下架\n\n| 笔记 | URL slug | 日期
 - 想改日期：改笔记的 \`created\` 属性
 `;
 
-writeFileSync(join(vault, '发布看板.md'), out, 'utf8');
+const outDir = join(vault, '00 看板索引');
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, '发布看板.md'), out, 'utf8');
 console.log(`dashboard updated: ${published.length} published, ${marked.length} marked`);
