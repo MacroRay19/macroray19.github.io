@@ -21,3 +21,6 @@ docs/PROJECT_ACTIVITY.md
 .DS_Store
 Thumbs.db
 *.log
+
+# Local publish config (vault path)
+scripts/publish.local.json

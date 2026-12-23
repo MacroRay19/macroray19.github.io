@@ -40,13 +40,17 @@ docs/
 
 ## 内容工作流
 
-文章在 Obsidian 中写作，确认可以公开后用导入脚本同步进集合：
+Obsidian 库是唯一真源：在笔记 frontmatter 加 `publish: true` 即标记"可发布"，然后一条命令完成导入、提交、推送和自动部署：
 
 ```bash
-OBSIDIAN_VAULT=<vault 文件夹路径> node scripts/import-writing.mjs
+node scripts/publish.mjs     # 或 Windows 下双击 publish.cmd
 ```
 
-导入规则：Note 属性（created/updated/tags）映射为 frontmatter；正文 wikilink 原样保留，由 `remark-wikilinks` 在渲染期解析。**导入前必须确认公开范围，清理内部链接与附件路径。**
+- 同步范围：`scripts/publish.local.json`（本地文件，不入库）里配置的库内目录，只扫描各目录顶层 `.md`
+- frontmatter 可覆盖：`slug`（中文文件名必填）、`title`、`description`、`series`、`type`、`tags`；缺省自动生成（`created` 属性映射为 `pubDate`，必填）
+- 撤稿：笔记删掉 `publish: true` 或删除笔记，再跑一次发布即自动下线
+- 手写在 `src/content/writing/` 里的文章（无 `source:` 键）不受同步影响
+- 一键发布：Obsidian QuickAdd 宏绑定 `publish-blog.js` 用户脚本（弹出一个最小化终端窗口显示进度）
 
 ## 仓库约定
 
